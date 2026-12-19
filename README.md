@@ -48,8 +48,8 @@
 Конфигурация использует относительные пути через `Quickshell.shellPath()`. Разместите **содержимое репозитория** в каталоге конфигурации Quickshell, обычно `~/.config/quickshell`.
 
 Бинарные файлы `.kexe` в `bin/` являются частью конфигурации; исходный код и описание доступны по ссылкам:
-- link1.com
-- link2.com
+- [Language layout .svg generator](https://github.com/Horhe-Soft/lang-svg-gen)
+- [CPU & RAM usage data collector](https://github.com/Horhe-Soft/hw-stats-gen.git)
 
 ## Настройка
 
