@@ -2,9 +2,15 @@
 
 Пользовательская панель и меню для **Quickshell** под **Hyprland**. Интерфейс состоит из компактной панели с основной информацией, центра управления и дополнительных pop-up панелей.
 
-| Скриншоты |
-|![Default panel](github-screenshots/default-panel.jpg) | ![Preview panel](github-screenshots/preview-panel.jpg)|
-|![Notification](github-screenshots/notification.jpg) | ![Quick settings panel](github-screenshots/quick-settings-panel.jpg)|
+| Компактное состояние | Предпросмотр |
+| :---: | :---: |
+| <img width="1000" height="750" alt="image" src="github-screenshots/default-panel.jpg" /> | <img width="1000" height="750" alt="image" src="github-screenshots/preview-panel.jpg" />
+
+| Уведомление | Раскрытое состояние |
+| :---: | :---: |
+| <img width="1000" height="750" alt="image" src="github-screenshots/notification.jpg" /> | <img width="1000" height="750" alt="image" src="github-screenshots/quick-settings-panel.jpg" /> |
+
+---
 
 ## Возможности
 
