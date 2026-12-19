@@ -4,11 +4,11 @@
 
 | Компактное состояние | Предпросмотр |
 | :---: | :---: |
-| <img width="1000" height="750" alt="image" src="github-screenshots/default-panel-crop.png" /> | <img width="1000" height="750" alt="image" src="github-screenshots/preview-panel-crop.png" />
+| <img width="1000" height="1000" alt="image" src="github-screenshots/default-panel-crop.png" /> | <img width="1000" height="1000" alt="image" src="github-screenshots/preview-panel-crop.png" />
 
 | Уведомление | Раскрытое состояние |
 | :---: | :---: |
-| <img width="1000" height="750" alt="image" src="github-screenshots/notification-crop.png" /> | <img width="1000" height="750" alt="image" src="github-screenshots/quick-settings-panel-crop.png" /> |
+| <img width="1000" height="1000" alt="image" src="github-screenshots/notification-crop.png" /> | <img width="1000" height="1000" alt="image" src="github-screenshots/quick-settings-panel-crop.png" /> |
 
 ---
 
