@@ -55,16 +55,6 @@ QtObject {
             cmd: "kitty --class zapret2 sh -c '" + root.scriptsDir + "/zapret-control.sh'"
         },
         {
-            isEnabled: false, // не работает, особенности hyprsunset
-            iconOn: "󱩌",
-            iconOff: "󰹐",
-            label: "Ночной режим",
-            sublabelOn: "Активен",
-            sublabelOff: "Отключен",
-            checkCmd: "case '$(hyprctl hyprsunset temperature)' in 6000) echo true ;; *) echo false ;; esac",
-            cmd: "'" + root.scriptsDir + "/night-light-toggle.sh'"
-        },
-        {
             isEnabled: true,
             iconOff: "",
             label: "Диспетчер задач",
@@ -87,13 +77,6 @@ QtObject {
         },
         {
             isEnabled: true,
-            iconOff: "󱔢",
-            label: "Проверить обновления",
-            sublabelOff: "Основной репозиторий",
-            cmd: "kitty --title 'System updates' '" + root.scriptsDir + "/system-updates.sh'"
-        },
-        {
-            isEnabled: true,
             iconOff: "∑",
             label: "Калькулятор",
             sublabelOff: "Открыть окно калькулятора",
@@ -101,14 +84,32 @@ QtObject {
                 if (root.parentWindow) root.parentWindow.calculatorVisible = true
             }
         },
-        // Выключены, перечислены больше как примеры/запасные
         {
-            isEnabled: false,
+            isEnabled: true,
+            iconOn: "󱩌",
+            iconOff: "󰹐",
+            label: "Ночной режим",
+            sublabelOn: "Активен",
+            sublabelOff: "Отключен",
+            //checkCmd: "case '$(hyprctl hyprsunset temperature)' in 6000) echo true ;; *) echo false ;; esac",
+            checkCmd: "[ \"$(hyprctl hyprsunset identity get)\" = false ]",
+            cmd: "'" + root.scriptsDir + "/night-light-toggle.sh'"
+        },
+        {
+            isEnabled: true,
+            iconOff: "󱔢",
+            label: "Проверить обновления",
+            sublabelOff: "Основной репозиторий",
+            cmd: "kitty --title 'System updates' '" + root.scriptsDir + "/system-updates.sh'"
+        },
+        {
+            isEnabled: true,
             iconOff: "󰌾",
             label: "Блокировка",
             sublabelOff: "Hyprlock",
             cmd: "hyprlock"
         },
+        // Выключены, перечислены больше как примеры/запасные
         {
             isEnabled: false,
             iconOff: "󰄀",

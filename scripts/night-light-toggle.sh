@@ -2,7 +2,7 @@
 
 STATUS="$(hyprctl hyprsunset temperature)"
 
-if [[ "$STATUS" == "5000" ]]; then
+if [[ "$(hyprctl hyprsunset identity get)" == "false" ]]; then
     hyprctl hyprsunset identity true
 else
     hyprctl hyprsunset temperature 5000
