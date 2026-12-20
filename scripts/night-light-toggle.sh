@@ -1,7 +1,5 @@
 #!/usr/bin/env bash
 
-STATUS="$(hyprctl hyprsunset temperature)"
-
 if [[ "$(hyprctl hyprsunset identity get)" == "false" ]]; then
     hyprctl hyprsunset identity true
 else

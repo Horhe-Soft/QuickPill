@@ -91,7 +91,6 @@ QtObject {
             label: "Ночной режим",
             sublabelOn: "Активен",
             sublabelOff: "Отключен",
-            //checkCmd: "case '$(hyprctl hyprsunset temperature)' in 6000) echo true ;; *) echo false ;; esac",
             checkCmd: "[ \"$(hyprctl hyprsunset identity get)\" = false ]",
             cmd: "'" + root.scriptsDir + "/night-light-toggle.sh'"
         },

@@ -68,6 +68,11 @@ ColumnLayout {
                         ColorAnimation { duration: Palette.motionFast }
                     }
 
+                    scale: wsItemMouse.pressed ? 0.92 : 1.0
+                    Behavior on scale {
+                        NumberAnimation { duration: 90 }
+                    }
+
                     Text {
                         anchors.centerIn: parent
                         text: expandedWsBadge.modelData.id
