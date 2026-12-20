@@ -86,16 +86,15 @@ ShellRoot {
             exclusionMode: ExclusionMode.Normal
             exclusiveZone: reserveSpace ? 38 : 0
 
-            // Чат вводит текст с клавиатуры: пока он открыт, поверхность
-            // панели должна принимать фокус клавиатуры для своего popup.
+            // Чат вводит текст с клавиатуры, пока он открыт.
             focusable: chatVisible
 
             function showChat() {
-                chatWindow.show()
+                chatPanel.show()
             }
 
             function hideChat() {
-                chatWindow.hide()
+                chatPanel.hide()
             }
 
             mask: Region {
@@ -104,9 +103,9 @@ ShellRoot {
 
             property bool fullOpen: false
             property bool calculatorVisible: false
-            readonly property bool chatVisible: chatWindow.opened
+            readonly property bool chatVisible: chatPanel.opened
             property var activeNotif: null
-            property int viewState: activeNotif ? 0 : ((fullOpen || expandedMenu.keepOpen) ? 2 : (pillHover.hovered ? 1 : 0))
+            property int viewState: chatVisible ? 3 : (calculatorVisible ? 4 : (activeNotif ? 0 : ((fullOpen || expandedMenu.keepOpen) ? 2 : (pillHover.hovered ? 1 : 0))))
             property string activeTitle: "Рабочий стол"
             property string activeClass: "Рабочий стол"
             property string layoutSvgPath: "/tmp/generated_lang.svg"
@@ -239,24 +238,28 @@ ShellRoot {
                 // Радиус верхних изгибов и нижних скруглений
                 property real earRadius: 14
                 property bool showingNotification: panelWindow.activeNotif !== null
-                property real bottomRadius: panelWindow.viewState === 2 ? 22 : (panelWindow.viewState === 1 ? 20 : 18)
+                property real bottomRadius: panelWindow.viewState >= 2 ? 22 : (panelWindow.viewState === 1 ? 20 : 18)
                 property color fillColor: panelWindow.viewState > 0 || showingNotification ? Palette.panelExpanded : Palette.panelCollapsed
-                property color strokeColor: (panelWindow.viewState === 2 || showingNotification)
+                property color strokeColor: (panelWindow.viewState >= 2 || showingNotification)
                     ? Palette.borderPreview
                     : (panelWindow.viewState === 1 ? Palette.surfaceActive : Palette.border)
 
-                property real innerWidth: panelWindow.viewState === 2
+                property real innerWidth: panelWindow.viewState >= 2
                     ? 520
                     : (panelWindow.viewState === 1
                         ? Math.max(180, compactWsRow.implicitWidth + (compactTimeText.effectiveTextWidth + 56) * 2)
                         : Math.max(180, compactWsRow.implicitWidth + (compactTimeText.effectiveTextWidth + 56) * 2))
 
                 width: (showingNotification ? notificationCard.implicitWidth : innerWidth) + earRadius * 2
-                height: showingNotification ? 64 : (panelWindow.viewState === 2
-                    ? expandedMenu.implicitHeight + 28
-                    : (panelWindow.viewState === 1
-                        ? previewMenu.implicitHeight + 22
-                        : 36))
+                height: showingNotification ? 64 : (panelWindow.viewState === 4
+                    ? calculatorPanel.implicitHeight + 24
+                    : (panelWindow.viewState === 3
+                        ? chatPanel.implicitHeight + 24
+                        : (panelWindow.viewState === 2
+                            ? expandedMenu.implicitHeight + 28
+                            : (panelWindow.viewState === 1
+                                ? previewMenu.implicitHeight + 22
+                                : 36))))
                 clip: true
 
                 Behavior on width {
@@ -550,21 +553,33 @@ ShellRoot {
                 }
 
                 Calculator {
-                    id: calculatorWindow
-                    anchor.window: panelWindow
-                    anchor.rect.x: Math.max(8, (panelWindow.width - calculatorWindow.implicitWidth) / 2)
-                    anchor.rect.y: 42
+                    id: calculatorPanel
+                    anchors {
+                        top: parent.top
+                        topMargin: 12
+                        left: parent.left
+                        leftMargin: 14 + pill.earRadius
+                        right: parent.right
+                        rightMargin: 14 + pill.earRadius
+                    }
                     visible: panelWindow.calculatorVisible
                     onCloseRequested: panelWindow.calculatorVisible = false
                 }
 
-                // Диалог с LLM через OpenAI-совместимый API (ChatPanel.qml).
+                // Диалог с LLM встроен в ту же поверхность, что и меню.
                 ChatPanel {
-                    id: chatWindow
-                    anchor.window: panelWindow
-                    anchor.rect.x: Math.max(8, (panelWindow.width - chatWindow.implicitWidth) / 2)
-                    anchor.rect.y: 42
-                    onCloseRequested: chatWindow.hide()
+                    id: chatPanel
+                    anchors {
+                        top: parent.top
+                        topMargin: 12
+                        left: parent.left
+                        leftMargin: 14 + pill.earRadius
+                        right: parent.right
+                        rightMargin: 14 + pill.earRadius
+                    }
+                    hostWindow: panelWindow
+                    visible: panelWindow.chatVisible
+                    onCloseRequested: chatPanel.hide()
                 }
 
                 // --- РАЗВЕРНУТОЕ СОСТОЯНИЕ ---

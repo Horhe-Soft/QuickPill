@@ -1,9 +1,8 @@
-import Quickshell
 import QtQuick
 import QtQuick.Layouts
 import "Palette.js" as Palette
 
-PopupWindow {
+Item {
     id: root
 
     signal closeRequested()
@@ -12,9 +11,8 @@ PopupWindow {
     property bool justEvaluated: false
     property bool hasError: false
 
-    implicitWidth: 304
-    implicitHeight: 390
-    color: "transparent"
+    implicitWidth: 520
+    implicitHeight: 480
 
     function parseExpression(source) {
         let position = 0
@@ -137,15 +135,49 @@ PopupWindow {
 
             RowLayout {
                 Layout.fillWidth: true
-                Layout.preferredHeight: 28
-                Text {
-                    Layout.fillWidth: true
-                    text: "Калькулятор"
-                    color: Palette.textSecondary
-                    font.family: "Google Sans"
-                    font.pixelSize: 13
-                    font.weight: Font.DemiBold
+                Layout.preferredHeight: 32
+                spacing: 8
+
+                Rectangle {
+                    Layout.preferredWidth: 30
+                    Layout.preferredHeight: 30
+                    radius: 15
+                    color: Palette.surfaceSubtle
+
+                    Text {
+                        anchors.centerIn: parent
+                        text: "󰃬"
+                        color: Palette.textSecondary
+                        font.family: "JetBrainsMono Nerd Font"
+                        font.pixelSize: 15
+                    }
                 }
+
+                ColumnLayout {
+                    Layout.fillWidth: true
+                    spacing: 0
+
+                    Text {
+                        Layout.fillWidth: true
+                        text: "Калькулятор"
+                        color: Palette.textPrimary
+                        font.family: "Google Sans"
+                        font.pixelSize: 13
+                        font.weight: Font.DemiBold
+                    }
+
+                    Text {
+                        Layout.fillWidth: true
+                        text: root.hasError ? "Проверьте выражение"
+                            : (root.justEvaluated ? "Результат" : "Быстрые вычисления")
+                        color: Palette.textMuted
+                        font.family: "Google Sans"
+                        font.pixelSize: 10
+                        maximumLineCount: 1
+                        elide: Text.ElideRight
+                    }
+                }
+
                 Rectangle {
                     id: closeButton
                     Layout.preferredWidth: 28
@@ -171,8 +203,14 @@ PopupWindow {
 
             Rectangle {
                 Layout.fillWidth: true
-                Layout.preferredHeight: 58
-                radius: 12
+                Layout.preferredHeight: 1
+                color: Palette.border
+            }
+
+            Rectangle {
+                Layout.fillWidth: true
+                Layout.preferredHeight: 72
+                radius: 14
                 color: Palette.surface
                 border.color: Palette.borderSubtle
                 border.width: 1
@@ -185,7 +223,7 @@ PopupWindow {
                     text: root.expression === "" ? "0" : root.expression.replace(/\*/g, "×").replace(/\//g, "÷").replace(/-/g, "−")
                     color: root.hasError ? Palette.textMuted : Palette.textPrimary
                     font.family: "Google Sans"
-                    font.pixelSize: 24
+                    font.pixelSize: 30
                     font.weight: Font.Medium
                     maximumLineCount: 1
                     elide: Text.ElideLeft
@@ -194,10 +232,12 @@ PopupWindow {
 
             GridLayout {
                 Layout.fillWidth: true
+                Layout.maximumWidth: 420
                 Layout.fillHeight: true
+                Layout.alignment: Qt.AlignHCenter
                 columns: 4
-                rowSpacing: 7
-                columnSpacing: 7
+                rowSpacing: 8
+                columnSpacing: 8
                 Repeater {
                     model: ["C", "⌫", "÷", "×", "7", "8", "9", "−", "4", "5", "6", "+", "1", "2", "3", ".", "0", "="]
                     Rectangle {
@@ -205,9 +245,9 @@ PopupWindow {
                         required property string modelData
                         Layout.fillWidth: true
                         Layout.fillHeight: true
-                        Layout.minimumHeight: 42
+                        Layout.minimumHeight: 48
                         Layout.columnSpan: modelData === "0" || modelData === "=" ? 2 : 1
-                        radius: 13
+                        radius: 15
                         property bool isAccent: modelData === "="
                         property bool isOperator: ["÷", "×", "−", "+"].includes(modelData)
                         color: isAccent

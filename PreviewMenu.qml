@@ -54,7 +54,7 @@ ColumnLayout {
                         radius: isFocused ? 9 : 11
 
                         Behavior on radius {
-                            NumberAnimation { duration: 150 }
+                            NumberAnimation { duration: 90 }
                         }
 
                         color: isFocused
@@ -62,9 +62,13 @@ ColumnLayout {
                             : (prevWsMouse.containsMouse ? Palette.surfaceHover : Palette.surface)
                         border.color: isFocused ? Palette.borderActive : Palette.border
                         border.width: 1
-
                         Behavior on color {
                             ColorAnimation { duration: 150 }
+                        }
+
+                        scale: prevWsMouse.pressed ? 0.92 : 1.0
+                        Behavior on scale {
+                            NumberAnimation { duration: 90 }
                         }
 
                         Text {

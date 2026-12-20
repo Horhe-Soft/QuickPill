@@ -4,11 +4,10 @@ import QtQuick
 import QtQuick.Layouts
 import "Palette.js" as Palette
 
-PopupWindow {
+Item {
     id: root
 
-    // Просьба закрыть панель: приходит по Esc, по кнопке × и когда popup
-    // завершил композитор. shell.qml в ответ сбрасывает chatVisible.
+    // Просьба закрыть панель: приходит по Esc и по кнопке ×.
     signal closeRequested()
 
     // --- Настройки запроса ---
@@ -37,28 +36,23 @@ PopupWindow {
     // --- Состояние диалога ---
     readonly property string draft: inputField.text
 
-    // Состояние «панель открыта». Декларативный binding на visible здесь не
-    // годится: popup может закрыть сам композитор (при потере фокуса), такая
-    // запись ломает binding, и после этого панель перестаёт открываться.
-    // Поэтому владелец состояния — chatVisible в shell.qml, а окно получает
-    // show()/hide() императивно.
+    // Владелец состояния — chatVisible в shell.qml; видимость элемента
+    // привязана к этому состоянию в shell.qml.
     property bool opened: false
 
     function show() {
         root.opened = true
-        if (!root.visible) root.visible = true
     }
 
     function hide() {
         root.opened = false
-        if (root.visible) root.visible = false
     }
 
     // Окон панели может быть несколько (по одному на экран), и у каждого
     // свой экземпляр чата. Имя файла строится от экрана, чтобы два запроса
     // на разных мониторах не перетирали тело друг друга.
     readonly property string instanceKey: {
-        const host = root.anchor.window
+        const host = root.hostWindow
         return host && host.screen ? String(host.screen.name) : "main"
     }
 
@@ -96,10 +90,10 @@ PopupWindow {
     readonly property string clipBase: root.storageDir + "/clip-"
         + Quickshell.shellId + "-" + root.instanceKey + "-"
 
-    implicitWidth: 440
+    property var hostWindow: null
+
+    implicitWidth: 520
     implicitHeight: 540
-    color: "transparent"
-    grabFocus: true
 
     onVisibleChanged: {
         if (visible) {
@@ -107,19 +101,7 @@ PopupWindow {
                 inputField.forceActiveFocus()
                 chatList.positionViewAtEnd()
             })
-            return
         }
-
-        // Скрытие не прерывает ответ: панель открывается по хоткею, и
-        // случайное повторное нажатие не должно терять уже заданный вопрос.
-        // Прервать запрос можно кнопкой «Стоп», а зависшее соединение
-        // отсекает stallTimer.
-
-        // Если окно закрыл не наш hide(), а композитор, opened остался true.
-        // Возвращаем состояние наверх, чтобы chatVisible не разошёлся с окном.
-        if (!root.opened) return
-        root.opened = false
-        root.closeRequested()
     }
 
     // Скрипт запроса: ключ из окружения или из ~/.config/API/env, тело — из
