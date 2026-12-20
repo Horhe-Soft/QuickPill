@@ -368,10 +368,12 @@ ColumnLayout {
                 }
 
                 onWheel: wheel => {
-                    if (root.sink && root.sink.audio) {
-                        let step = wheel.angleDelta.y > 0 ? 0.01 : -0.01
-                        let nextVol = root.sink.audio.volume + step
-                        root.sink.audio.volume = Math.max(0.0, Math.min(1.0, nextVol))
+                    if (!root.isMuted) {
+                        if (root.sink && root.sink.audio) {
+                            let step = wheel.angleDelta.y > 0 ? 0.01 : -0.01
+                            let nextVol = root.sink.audio.volume + step
+                            root.sink.audio.volume = Math.max(0.0, Math.min(1.0, nextVol))
+                        }
                     }
                 }
             }
