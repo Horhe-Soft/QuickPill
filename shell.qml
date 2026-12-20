@@ -261,28 +261,27 @@ ShellRoot {
 
                 Behavior on width {
                     NumberAnimation {
-                        duration: 350
-                        easing.type: Easing.OutBack
-                        easing.overshoot: 0.6
+                        duration: Palette.motionSpatial
+                        easing.type: Easing.OutCubic
                     }
                 }
                 Behavior on height {
                     NumberAnimation {
-                        duration: 320
+                        duration: Palette.motionSpatial
                         easing.type: Easing.OutCubic
                     }
                 }
                 Behavior on bottomRadius {
                     NumberAnimation {
-                        duration: 250
-                        easing.type: Easing.OutQuad
+                        duration: Palette.motionStandard
+                        easing.type: Easing.OutCubic
                     }
                 }
                 Behavior on fillColor {
-                    ColorAnimation { duration: 200 }
+                    ColorAnimation { duration: Palette.motionStandard }
                 }
                 Behavior on strokeColor {
-                    ColorAnimation { duration: 200 }
+                    ColorAnimation { duration: Palette.motionStandard }
                 }
 
                 // Отрисовка фигуры
@@ -382,7 +381,10 @@ ShellRoot {
                     visible: opacity > 0
 
                     Behavior on opacity {
-                        NumberAnimation { duration: 150 }
+                        NumberAnimation {
+                            duration: Palette.motionFast
+                            easing.type: Easing.OutCubic
+                        }
                     }
 
                     Row {
@@ -404,7 +406,10 @@ ShellRoot {
                                 radius: isFocused ? 9 : 11
 
                                 Behavior on radius {
-                                    NumberAnimation { duration: 150 }
+                                    NumberAnimation {
+                                        duration: Palette.motionStandard
+                                        easing.type: Easing.OutCubic
+                                    }
                                 }
 
                                 color: isFocused
@@ -414,7 +419,7 @@ ShellRoot {
                                 border.width: 1
 
                                 Behavior on color {
-                                    ColorAnimation { duration: 150 }
+                                    ColorAnimation { duration: Palette.motionFast }
                                 }
 
                                 Text {
@@ -506,7 +511,10 @@ ShellRoot {
                     visible: opacity > 0
 
                     Behavior on opacity {
-                        NumberAnimation { duration: 180; easing.type: Easing.InOutQuad }
+                        NumberAnimation {
+                            duration: Palette.motionStandard
+                            easing.type: Easing.OutCubic
+                        }
                     }
                 }
 
@@ -523,7 +531,12 @@ ShellRoot {
                     notification: panelWindow.activeNotif
                     opacity: pill.showingNotification ? 1.0 : 0.0
                     visible: opacity > 0
-                    Behavior on opacity { NumberAnimation { duration: 180 } }
+                    Behavior on opacity {
+                        NumberAnimation {
+                            duration: Palette.motionStandard
+                            easing.type: Easing.OutCubic
+                        }
+                    }
                     onClicked: {
                         let notification = panelWindow.activeNotif
                         if (!notification) return
@@ -576,8 +589,8 @@ ShellRoot {
 
                     Behavior on opacity {
                         NumberAnimation {
-                            duration: 220
-                            easing.type: Easing.InOutQuad
+                            duration: Palette.motionStandard
+                            easing.type: Easing.OutCubic
                         }
                     }
                 }

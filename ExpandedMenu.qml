@@ -52,7 +52,10 @@ ColumnLayout {
                     radius: isFocused ? 9 : height / 2
 
                     Behavior on radius {
-                        NumberAnimation { duration: 150 }
+                        NumberAnimation {
+                            duration: Palette.motionStandard
+                            easing.type: Easing.OutCubic
+                        }
                     }
 
                     color: isFocused
@@ -62,7 +65,7 @@ ColumnLayout {
                     border.width: 1
 
                     Behavior on color {
-                        ColorAnimation { duration: 150 }
+                        ColorAnimation { duration: Palette.motionFast }
                     }
 
                     Text {
@@ -155,7 +158,10 @@ ColumnLayout {
                 Layout.preferredHeight: 54
                 radius: tile.isActive ? 18 : height / 2
                 Behavior on radius {
-                    NumberAnimation { duration: 150 }
+                    NumberAnimation {
+                        duration: Palette.motionStandard
+                        easing.type: Easing.OutCubic
+                    }
                 }
 
                 color: tile.isActive
@@ -166,12 +172,15 @@ ColumnLayout {
                     : (tileMouse.containsMouse ? Palette.borderHover : Palette.borderSubtle)
                 border.width: 1
 
-                Behavior on color { ColorAnimation { duration: 160 } }
-                Behavior on border.color { ColorAnimation { duration: 160 } }
+                Behavior on color { ColorAnimation { duration: Palette.motionFast } }
+                Behavior on border.color { ColorAnimation { duration: Palette.motionFast } }
 
                 scale: tileMouse.pressed ? 0.97 : 1.0
                 Behavior on scale {
-                    NumberAnimation { duration: 100; easing.type: Easing.OutQuad }
+                    NumberAnimation {
+                        duration: Palette.motionFast
+                        easing.type: Easing.OutCubic
+                    }
                 }
 
                 Process {
@@ -218,7 +227,7 @@ ColumnLayout {
                             ? Palette.surfaceActiveIcon
                             : (tileMouse.containsMouse ? Palette.surfaceActive : Palette.surfaceSubtle)
 
-                        Behavior on color { ColorAnimation { duration: 160 } }
+                        Behavior on color { ColorAnimation { duration: Palette.motionFast } }
 
                         Text {
                             anchors.centerIn: parent
@@ -330,7 +339,7 @@ ColumnLayout {
                     color: trayMouse.containsMouse ? Palette.surfaceActive : "transparent"
 
                     Behavior on color {
-                        ColorAnimation { duration: 140 }
+                        ColorAnimation { duration: Palette.motionFast }
                     }
 
                     Image {
@@ -474,7 +483,7 @@ ColumnLayout {
                                 : "transparent"
 
                             Behavior on color {
-                                ColorAnimation { duration: 120 }
+                                ColorAnimation { duration: Palette.motionFast }
                             }
 
                             RowLayout {
@@ -604,7 +613,7 @@ ColumnLayout {
                                 : "transparent"
 
                             Behavior on color {
-                                ColorAnimation { duration: 120 }
+                                ColorAnimation { duration: Palette.motionFast }
                             }
 
                             RowLayout {

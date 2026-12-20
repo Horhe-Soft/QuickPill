@@ -22,3 +22,8 @@ var textMuted = "#94a290"
 var textTertiary = "#768273"
 var textActive = "#cde0c7"
 var textDisabled = "#5f6a5c"
+
+// Motion timings: quick feedback, standard state changes, spatial panel resize.
+var motionFast = 120
+var motionStandard = 200
+var motionSpatial = 360
