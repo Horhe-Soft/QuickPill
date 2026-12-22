@@ -7,7 +7,7 @@
 # При source побочных эффектов нет — исполняется только main() при прямом запуске.
 #
 # Переменные:
-#   ROUTERAI_API_KEY     — обязательный ключ (по умолчанию читается из ~/.config/API/env)
+#   ROUTERAI_API_KEY     — обязательный ключ (по умолчанию читается из ~/.config/.api/env)
 #   ROUTERAI_CREDITS_LOG — путь к JSONL-логу (по умолчанию $XDG_RUNTIME_DIR/routerai_credits.jsonl)
 #   ROUTERAI_CACHE_TTL   — сколько секунд отдавать последний замер без запроса к API (60)
 
@@ -21,7 +21,7 @@ cache_ttl=${ROUTERAI_CACHE_TTL:-60}
 credits_url=https://routerai.ru/api/v1/credits
 
 load_env() {
-    local env_file="${XDG_CONFIG_HOME:-$HOME/.config}/API/env"
+    local env_file="${XDG_CONFIG_HOME:-$HOME/.config}/.api/env"
     [[ -r $env_file ]] || return 0
     set -a
     # shellcheck disable=SC1090

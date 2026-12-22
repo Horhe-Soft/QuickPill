@@ -23,7 +23,7 @@ Item {
     property int historyLimit: 30
 
     // Ключ читается из окружения. Если его там нет, скрипт запроса попробует
-    // взять его из ~/.config/API/env — так же, как scripts/token-stats.sh.
+    // взять его из ~/.config/api/env — так же, как scripts/token-stats.sh.
     property string apiKey: {
         const names = ["QUICKSHELL_CHAT_API_KEY"]
         for (let i = 0; i < names.length; i++) {
@@ -104,12 +104,12 @@ Item {
         }
     }
 
-    // Скрипт запроса: ключ из окружения или из ~/.config/API/env, тело — из
+    // Скрипт запроса: ключ из окружения или из ~/.config/.api/env, тело — из
     // временного файла (в переменную окружения длинная история не влезет).
     readonly property string curlScript: [
         "key=\"${QS_KEY:-}\"",
         "if [ -z \"$key\" ]; then",
-        "    env_file=\"${XDG_CONFIG_HOME:-$HOME/.config}/API/env\"",
+        "    env_file=\"${XDG_CONFIG_HOME:-$HOME/.config}/.api/env\"",
         "    if [ -r \"$env_file\" ]; then",
         "        set -a; . \"$env_file\" >/dev/null 2>&1; set +a",
         "    fi",
@@ -117,7 +117,7 @@ Item {
         "fi",
         "if [ -z \"$key\" ]; then",
         "    rm -f \"$QS_PAYLOAD_FILE\"",
-        "    echo 'Не задан API_KEY (переменная окружения или ~/.config/API/env)' >&2",
+        "    echo 'Не задан API_KEY (переменная окружения или ~/.config/.api/env)' >&2",
         "    exit 3",
         "fi",
         "curl -sS -N --fail-with-body \\",

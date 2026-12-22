@@ -56,9 +56,9 @@
 ### API для AI-чата
 
 - Параметры текстовой и визуальной моделей и API URL задаются в `UserSettings.qml`.
-- Ключ чата передавайте через переменную окружения `QUICKSHELL_CHAT_API_KEY`. Если она не задана, также проверяется файл `${XDG_CONFIG_HOME:-~/.config}/API/env`.
+- Ключ чата передавайте через переменную окружения `QUICKSHELL_CHAT_API_KEY`. Если она не задана, также проверяется файл `${XDG_CONFIG_HOME:-~/.config}/.api/env`.
 
-Для статистики скрипт `scripts/token-stats.sh` использует `..._API_KEY` (либо значение из того же файла `~/.config/API/env`). Это отдельное имя переменной от `QUICKSHELL_CHAT_API_KEY`.
+Для статистики скрипт `scripts/token-stats.sh` использует `..._API_KEY` (либо значение из того же файла `~/.config/.api/env`). Это отдельное имя переменной от `QUICKSHELL_CHAT_API_KEY`.
 
 ### Погода
 
