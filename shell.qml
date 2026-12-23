@@ -244,11 +244,14 @@ ShellRoot {
                     ? Palette.borderPreview
                     : (panelWindow.viewState === 1 ? Palette.surfaceActive : Palette.border)
 
+                readonly property real compactWorkspaceWidth: {
+                    let count = panelWindow.sortedWorkspaces.length
+                    return count > 0 ? count * 24 + (count - 1) * compactWsRow.spacing : 0
+                }
                 property real innerWidth: panelWindow.viewState >= 2
                     ? 520
-                    : (panelWindow.viewState === 1
-                        ? Math.max(180, compactWsRow.implicitWidth + (compactTimeText.effectiveTextWidth + 56) * 2)
-                        : Math.max(180, compactWsRow.implicitWidth + (compactTimeText.effectiveTextWidth + 56) * 2))
+                    : Math.max(180, compactWorkspaceWidth * 2
+                        + compactTimeText.effectiveTextWidth + 50)
 
                 width: (showingNotification ? notificationCard.implicitWidth : innerWidth) + earRadius * 2
                 height: showingNotification ? 64 : (panelWindow.viewState === 4
