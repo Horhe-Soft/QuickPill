@@ -84,7 +84,7 @@ ShellRoot {
 
             property bool reserveSpace: true
             exclusionMode: ExclusionMode.Normal
-            exclusiveZone: reserveSpace ? 38 : 0
+            exclusiveZone: reserveSpace ? 46 : 0
 
             // Чат вводит текст с клавиатуры, пока он открыт.
             focusable: chatVisible
@@ -258,8 +258,8 @@ ShellRoot {
                         : (panelWindow.viewState === 2
                             ? expandedMenu.implicitHeight + 28
                             : (panelWindow.viewState === 1
-                                ? previewMenu.implicitHeight + 22
-                                : 36))))
+                                ? previewMenu.implicitHeight + 24
+                                : 44))))
                 clip: true
 
                 Behavior on width {
@@ -372,7 +372,7 @@ ShellRoot {
                     id: compactHeader
                     anchors {
                         top: parent.top
-                        topMargin: 6
+                        topMargin: 12
                         left: parent.left
                         leftMargin: pill.earRadius + 8
                         right: parent.right
@@ -404,9 +404,9 @@ ShellRoot {
                                 property bool isFocused: Hyprland.focusedWorkspace
                                     && Hyprland.focusedWorkspace.id === modelData.id
 
-                                width: 22
-                                height: 22
-                                radius: isFocused ? 9 : 11
+                                width: 24
+                                height: 24
+                                radius: isFocused ? 9 : 12
 
                                 Behavior on radius {
                                     NumberAnimation {
@@ -473,6 +473,7 @@ ShellRoot {
                     Image {
                         id: layoutIcon
                         anchors.right: parent.right
+                        anchors.verticalCenter: parent.verticalCenter
                         width: 22
                         height: 22
                         source: "file://" + panelWindow.layoutSvgPath
@@ -499,7 +500,7 @@ ShellRoot {
                     id: previewMenu
                     anchors {
                         top: parent.top
-                        topMargin: 8
+                        topMargin: 12
                         left: parent.left
                         leftMargin: 14 + pill.earRadius
                         right: parent.right

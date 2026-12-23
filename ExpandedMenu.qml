@@ -133,11 +133,30 @@ ColumnLayout {
 
     Rectangle {
         Layout.fillWidth: true
-        Layout.preferredHeight: 1
+        Layout.preferredHeight: 0
         color: Palette.border
     }
 
-    // --- СЕТКА КНОПОК ---
+    RowLayout {
+        Layout.fillWidth: true
+        Layout.preferredHeight: 18
+        spacing: 10
+
+        Text {
+            text: "Быстрые действия"
+            color: Palette.textSecondary
+            font.family: "Google Sans"
+            font.pixelSize: 12
+            font.weight: Font.DemiBold
+        }
+
+        Rectangle {
+            Layout.fillWidth: true
+            Layout.preferredHeight: 1
+            color: Palette.borderDivider
+        }
+    }
+
     GridLayout {
         Layout.fillWidth: true
         columns: 2
@@ -296,10 +315,24 @@ ColumnLayout {
         }
     }
 
-    Rectangle {
+    RowLayout {
         Layout.fillWidth: true
-        Layout.preferredHeight: 1
-        color: Palette.border
+        Layout.preferredHeight: 18
+        spacing: 10
+
+        Text {
+            text: "Система"
+            color: Palette.textSecondary
+            font.family: "Google Sans"
+            font.pixelSize: 12
+            font.weight: Font.DemiBold
+        }
+
+        Rectangle {
+            Layout.fillWidth: true
+            Layout.preferredHeight: 1
+            color: Palette.borderDivider
+        }
     }
 
     // Часы и нагрузка CPU/RAM объявлены в InfoPanel.qml
@@ -320,7 +353,7 @@ ColumnLayout {
         id: trayCard
         Layout.fillWidth: true
         Layout.preferredHeight: 42
-        radius: 16
+        radius: 14
         color: Palette.surface
         border.color: Palette.borderSubtle
         border.width: 1

@@ -43,7 +43,7 @@ ColumnLayout {
         Rectangle {
             Layout.fillWidth: true
             Layout.preferredHeight: 54
-            radius: 18
+            radius: 14
             color: Palette.surface
             border.color: Palette.borderSubtle
             border.width: 1
@@ -99,7 +99,7 @@ ColumnLayout {
         Rectangle {
             Layout.fillWidth: true
             Layout.preferredHeight: 54
-            radius: 18
+            radius: 14
             color: Palette.surface
             border.color: Palette.borderSubtle
             border.width: 1
@@ -186,7 +186,7 @@ ColumnLayout {
         Rectangle {
             Layout.fillWidth: true
             Layout.preferredHeight: 54
-            radius: 18
+            radius: 14
             color: Palette.surface
             border.color: Palette.borderSubtle
             border.width: 1
@@ -240,7 +240,7 @@ ColumnLayout {
         Rectangle {
             Layout.fillWidth: true
             Layout.preferredHeight: 54
-            radius: 18
+            radius: 14
             color: Palette.surface
             border.color: Palette.borderSubtle
             border.width: 1

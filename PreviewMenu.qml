@@ -49,9 +49,9 @@ ColumnLayout {
                         property bool isFocused: Hyprland.focusedWorkspace
                             && Hyprland.focusedWorkspace.id === modelData.id
 
-                        width: 22
-                        height: 22
-                        radius: isFocused ? 9 : 11
+                        width: 24
+                        height: 24
+                        radius: isFocused ? 9 : 12
 
                         Behavior on radius {
                             NumberAnimation { duration: 90 }
@@ -168,7 +168,7 @@ ColumnLayout {
             border.width: 1
             anchors.verticalCenter: parent.verticalCenter
 
-            Behavior on color { ColorAnimation { duration: 150 } }
+            Behavior on color { ColorAnimation { duration: 90 } }
             scale: mediaPrevMouse.pressed ? 0.92 : 1.0
             Behavior on scale { NumberAnimation { duration: 90 } }
 
@@ -200,7 +200,7 @@ ColumnLayout {
             }
 
             visible: mediaControlsRow.canToggle
-            color: Palette.surfaceActive
+            color: mediaPlayMouse.containsMouse ? Palette.surfaceActiveHover : Palette.surfaceActive
             border.color: mediaPlayMouse.containsMouse ? Palette.borderStrong : Palette.borderActive
             border.width: 1
             anchors.verticalCenter: parent.verticalCenter
@@ -236,7 +236,7 @@ ColumnLayout {
             border.width: 1
             anchors.verticalCenter: parent.verticalCenter
 
-            Behavior on color { ColorAnimation { duration: 150 } }
+            Behavior on color { ColorAnimation { duration: 90 } }
             scale: mediaNextMouse.pressed ? 0.92 : 1.0
             Behavior on scale { NumberAnimation { duration: 90 } }
 
