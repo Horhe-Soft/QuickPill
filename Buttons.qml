@@ -12,10 +12,12 @@ import QtQuick
 //   onClick                — JS-обработчик вместо cmd
 //   bindReserveSpace       — привязка к parentWindow.reserveSpace
 //   isEnabled              — показывать ли кнопку в ExpandedMenu (по умолчанию true)
+//   isCompact              — компактная кнопка половинной ширины (по умолчанию false)
 //
 //   Пример
 // {
 //    isEnabled: true,
+//    isCompact: false,
 //    iconOn: "󰕥",
 //    iconOff: "󰦜",
 //    label: "Example",
@@ -106,7 +108,8 @@ QtObject {
             iconOff: "󰌾",
             label: "Блокировка",
             sublabelOff: "Hyprlock",
-            cmd: "hyprlock"
+            cmd: "hyprlock",
+            isCompact: false
         },
         // Выключены, перечислены больше как примеры/запасные
         {

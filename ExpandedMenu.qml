@@ -159,7 +159,7 @@ ColumnLayout {
 
     GridLayout {
         Layout.fillWidth: true
-        columns: 2
+        columns: 4
         columnSpacing: 10
         rowSpacing: 10
 
@@ -179,6 +179,7 @@ ColumnLayout {
                     : polledActive
 
                 Layout.fillWidth: true
+                Layout.columnSpan: tile.modelData.isCompact === true ? 1 : 2
                 Layout.preferredHeight: 54
                 radius: tile.isActive ? 18 : height / 2
                 Behavior on radius {
@@ -265,6 +266,7 @@ ColumnLayout {
                     }
 
                     ColumnLayout {
+                        visible: tile.modelData.isCompact !== true
                         Layout.fillWidth: true
                         spacing: 1
 
