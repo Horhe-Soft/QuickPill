@@ -49,39 +49,35 @@ ColumnLayout {
 
                     width: 24
                     height: 24
-                    radius: isFocused ? 9 : height / 2
-
-                    Behavior on radius {
-                        NumberAnimation {
-                            duration: Palette.motionStandard
-                            easing.type: Easing.OutCubic
-                        }
-                    }
-
-                    color: isFocused
-                        ? Palette.surfaceActive
-                        : (wsItemMouse.containsMouse ? Palette.surfaceHover : Palette.surface)
-                    border.color: isFocused ? Palette.borderActive : Palette.border
-                    border.width: 1
-
-                    Behavior on color {
-                        ColorAnimation { duration: Palette.motionFast }
-                    }
-
+                    radius: height / 2
+                    color: "transparent"
                     scale: wsItemMouse.pressed ? 0.92 : 1.0
                     Behavior on scale {
-                        NumberAnimation { duration: 90 }
+                        NumberAnimation { duration: Palette.motionFast }
+                    }
+
+                    Rectangle {
+                        anchors.centerIn: parent
+                        width: expandedWsBadge.isFocused ? 26 : 10
+                        height: 10
+                        radius: 5
+                        color: expandedWsBadge.isFocused
+                            ? Palette.surfaceActiveIcon
+                            : (wsItemMouse.containsMouse ? Palette.surfaceHover : Palette.borderMuted)
+                        border.color: expandedWsBadge.isFocused ? Palette.borderStrong : Palette.borderMuted
+                        border.width: 1
+                        Behavior on width { NumberAnimation { duration: Palette.motionStandard; easing.type: Easing.OutCubic } }
+                        Behavior on color { ColorAnimation { duration: Palette.motionFast } }
                     }
 
                     Text {
                         anchors.centerIn: parent
                         text: expandedWsBadge.modelData.id
-                        color: expandedWsBadge.isFocused || wsItemMouse.containsMouse
-                            ? Palette.textPrimary
-                            : Palette.textMuted
+                        visible: expandedWsBadge.isFocused || wsItemMouse.containsMouse
+                        color: Palette.textPrimary
                         font.family: "Google Sans"
-                        font.pixelSize: 12
-                        font.bold: expandedWsBadge.isFocused
+                        font.pixelSize: 9
+                        font.bold: true
                     }
 
                     MouseArea {
@@ -189,7 +185,7 @@ ColumnLayout {
                 }
 
                 color: tile.isActive
-                    ? (tileMouse.containsMouse ? Palette.surfaceActiveHover : Palette.surfaceActive)
+                    ? (tileMouse.containsMouse ? Palette.surfaceActiveHover : Palette.surfaceActiveIcon)
                     : (tileMouse.containsMouse ? Palette.surfaceInactiveHover : Palette.surface)
                 border.color: tile.isActive
                     ? Palette.borderStrong
@@ -248,7 +244,7 @@ ColumnLayout {
                         Layout.preferredHeight: 34
                         radius: 17
                         color: tile.isActive
-                            ? Palette.surfaceActiveIcon
+                            ? Palette.surfaceActive
                             : (tileMouse.containsMouse ? Palette.surfaceActive : Palette.surfaceSubtle)
 
                         Behavior on color { ColorAnimation { duration: Palette.motionFast } }

@@ -375,13 +375,13 @@ ShellRoot {
                     id: compactHeader
                     anchors {
                         top: parent.top
-                        topMargin: 12
+                        topMargin: 7
                         left: parent.left
                         leftMargin: pill.earRadius + 8
                         right: parent.right
                         rightMargin: pill.earRadius + 8
                     }
-                    height: 24
+                    height: 30
 
                     opacity: (panelWindow.viewState === 0 && !pill.showingNotification) ? 1.0 : 0.0
                     visible: opacity > 0
@@ -393,10 +393,23 @@ ShellRoot {
                         }
                     }
 
+                    Rectangle {
+                        id: compactTimeSurface
+                        anchors.horizontalCenter: parent.horizontalCenter
+                        anchors.verticalCenter: parent.verticalCenter
+                        width: Math.min(parent.width - compactWsRow.width - layoutIcon.width - 26, Math.max(108, compactTimeText.effectiveTextWidth + 26))
+                        height: 30
+                        radius: 15
+                        color: Palette.surfaceSubtle
+                        border.color: Palette.borderSubtle
+                        border.width: 1
+                    }
+
                     Row {
                         id: compactWsRow
                         anchors.left: parent.left
-                        spacing: 4
+                        anchors.verticalCenter: parent.verticalCenter
+                        spacing: 5
 
                         Repeater {
                             model: panelWindow.sortedWorkspaces
@@ -407,9 +420,16 @@ ShellRoot {
                                 property bool isFocused: Hyprland.focusedWorkspace
                                     && Hyprland.focusedWorkspace.id === modelData.id
 
-                                width: 24
-                                height: 24
-                                radius: isFocused ? 9 : 12
+                                width: isFocused ? 26 : 10
+                                height: 10
+                                radius: 5
+
+                                Behavior on width {
+                                    NumberAnimation {
+                                        duration: 480
+                                        easing.type: Easing.OutCubic
+                                    }
+                                }
 
                                 Behavior on radius {
                                     NumberAnimation {
@@ -419,24 +439,26 @@ ShellRoot {
                                 }
 
                                 color: isFocused
-                                    ? Palette.surfaceActive
-                                    : (wsMouse.containsMouse ? Palette.surfaceHover : Palette.surface)
-                                border.color: isFocused ? Palette.borderActive : Palette.border
+                                    ? Palette.surfaceActiveIcon
+                                    : (wsMouse.containsMouse ? Palette.surfaceHover : Palette.borderMuted)
+                                border.color: isFocused ? Palette.borderStrong : Palette.borderMuted
                                 border.width: 1
 
                                 Behavior on color {
-                                    ColorAnimation { duration: Palette.motionFast }
+                                    ColorAnimation { duration: 360 }
+                                }
+                                Behavior on border.color {
+                                    ColorAnimation { duration: 360 }
                                 }
 
                                 Text {
                                     anchors.centerIn: parent
                                     text: wsBadge.modelData.id
-                                    color: wsBadge.isFocused || wsMouse.containsMouse
-                                        ? Palette.textPrimary
-                                        : Palette.textMuted
+                                    visible: wsBadge.isFocused || wsMouse.containsMouse
+                                    color: Palette.textPrimary
                                     font.family: "Google Sans"
-                                    font.pixelSize: 12
-                                    font.bold: wsBadge.isFocused
+                                    font.pixelSize: 9
+                                    font.bold: true
                                 }
 
                                 MouseArea {
@@ -469,7 +491,7 @@ ShellRoot {
                         maximumLineCount: 1
                         color: Palette.textSecondary
                         font.family: "Google Sans"
-                        font.pixelSize: 16
+                        font.pixelSize: 13
                         font.weight: Font.DemiBold
                     }
 
@@ -477,8 +499,8 @@ ShellRoot {
                         id: layoutIcon
                         anchors.right: parent.right
                         anchors.verticalCenter: parent.verticalCenter
-                        width: 22
-                        height: 22
+                        width: 18
+                        height: 18
                         source: "file://" + panelWindow.layoutSvgPath
                         cache: false
                         smooth: true
@@ -486,8 +508,8 @@ ShellRoot {
                         fillMode: Image.PreserveAspectFit
 
                         property real dpr: Screen.devicePixelRatio || 1.0
-                        sourceSize.width: Math.round(22 * dpr)
-                        sourceSize.height: Math.round(22 * dpr)
+                        sourceSize.width: Math.round(18 * dpr)
+                        sourceSize.height: Math.round(18 * dpr)
                     }
 
                     Timer {

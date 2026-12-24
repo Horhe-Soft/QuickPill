@@ -51,35 +51,35 @@ ColumnLayout {
 
                         width: 24
                         height: 24
-                        radius: isFocused ? 9 : 12
-
-                        Behavior on radius {
-                            NumberAnimation { duration: 90 }
-                        }
-
-                        color: isFocused
-                            ? Palette.surfaceActive
-                            : (prevWsMouse.containsMouse ? Palette.surfaceHover : Palette.surface)
-                        border.color: isFocused ? Palette.borderActive : Palette.border
-                        border.width: 1
-                        Behavior on color {
-                            ColorAnimation { duration: 150 }
-                        }
-
+                        radius: height / 2
+                        color: "transparent"
                         scale: prevWsMouse.pressed ? 0.92 : 1.0
                         Behavior on scale {
                             NumberAnimation { duration: 90 }
                         }
 
+                        Rectangle {
+                            anchors.centerIn: parent
+                            width: prevWsBadge.isFocused ? 26 : 10
+                            height: 10
+                            radius: 5
+                            color: prevWsBadge.isFocused
+                                ? Palette.surfaceActiveIcon
+                                : (prevWsMouse.containsMouse ? Palette.surfaceHover : Palette.borderMuted)
+                            border.color: prevWsBadge.isFocused ? Palette.borderStrong : Palette.borderMuted
+                            border.width: 1
+                            Behavior on width { NumberAnimation { duration: Palette.motionStandard; easing.type: Easing.OutCubic } }
+                            Behavior on color { ColorAnimation { duration: Palette.motionFast } }
+                        }
+
                         Text {
                             anchors.centerIn: parent
                             text: prevWsBadge.modelData.id
-                            color: prevWsBadge.isFocused || prevWsMouse.containsMouse
-                                ? Palette.textPrimary
-                                : Palette.textMuted
+                            visible: prevWsBadge.isFocused || prevWsMouse.containsMouse
+                            color: Palette.textPrimary
                             font.family: "Google Sans"
-                            font.pixelSize: 12
-                            font.bold: prevWsBadge.isFocused
+                            font.pixelSize: 9
+                            font.bold: true
                         }
 
                         MouseArea {
