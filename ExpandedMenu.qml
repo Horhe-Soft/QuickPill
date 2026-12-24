@@ -59,7 +59,7 @@ ColumnLayout {
                     }
 
                     color: isFocused
-                        ? Palette.surfaceActive
+                        ? (wsItemMouse.containsMouse ? Palette.surfaceActiveHover : Palette.surfaceActive)
                         : (wsItemMouse.containsMouse ? Palette.surfaceHover : Palette.surface)
                     border.color: isFocused ? Palette.borderActive : Palette.border
                     border.width: 1

@@ -58,7 +58,7 @@ ColumnLayout {
                         }
 
                         color: isFocused
-                            ? Palette.surfaceActive
+                            ? (prevWsMouse.containsMouse ? Palette.surfaceActiveHover : Palette.surfaceActive)
                             : (prevWsMouse.containsMouse ? Palette.surfaceHover : Palette.surface)
                         border.color: isFocused ? Palette.borderActive : Palette.border
                         border.width: 1
@@ -288,7 +288,7 @@ ColumnLayout {
             Text {
                 id: prevDateText
                 Layout.fillWidth: true
-                text: Qt.formatDate(new Date(), "ddd, d MMM")
+                text: Qt.formatDate(new Date(), "d MMM")
                 color: Palette.textMuted
                 font.family: "Google Sans"
                 font.pixelSize: 12
@@ -304,7 +304,7 @@ ColumnLayout {
                 onTriggered: {
                     let now = new Date()
                     prevTimeText.text = Qt.formatTime(now, "HH:mm")
-                    prevDateText.text = Qt.formatDate(now, "ddd, d MMM")
+                    prevDateText.text = Qt.formatDate(now, "d MMM")
                 }
             }
         }
