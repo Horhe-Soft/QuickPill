@@ -37,6 +37,7 @@ ColumnLayout {
         Row {
             spacing: 4
             Layout.alignment: Qt.AlignVCenter
+            Layout.leftMargin: -8
 
             Repeater {
                 model: root.workspaces
@@ -58,26 +59,17 @@ ColumnLayout {
 
                     Rectangle {
                         anchors.centerIn: parent
-                        width: expandedWsBadge.isFocused ? 26 : 10
-                        height: 10
-                        radius: 5
+                        width: expandedWsBadge.isFocused ? 12 : 8
+                        height: width
+                        radius: width / 2
                         color: expandedWsBadge.isFocused
                             ? Palette.surfaceActiveIcon
                             : (wsItemMouse.containsMouse ? Palette.surfaceHover : Palette.borderMuted)
                         border.color: expandedWsBadge.isFocused ? Palette.borderStrong : Palette.borderMuted
                         border.width: 1
-                        Behavior on width { NumberAnimation { duration: Palette.motionStandard; easing.type: Easing.OutCubic } }
-                        Behavior on color { ColorAnimation { duration: Palette.motionFast } }
-                    }
-
-                    Text {
-                        anchors.centerIn: parent
-                        text: expandedWsBadge.modelData.id
-                        visible: expandedWsBadge.isFocused || wsItemMouse.containsMouse
-                        color: Palette.textPrimary
-                        font.family: "Google Sans"
-                        font.pixelSize: 9
-                        font.bold: true
+                        Behavior on width { NumberAnimation { duration: 480; easing.type: Easing.OutCubic } }
+                        Behavior on color { ColorAnimation { duration: 360 } }
+                        Behavior on border.color { ColorAnimation { duration: 360 } }
                     }
 
                     MouseArea {

@@ -36,7 +36,7 @@ ColumnLayout {
             Row {
                 id: workspaceRow
                 anchors.left: parent.left
-                anchors.leftMargin: -6
+                anchors.leftMargin: -8
                 anchors.verticalCenter: parent.verticalCenter
                 spacing: 4
 
@@ -60,26 +60,17 @@ ColumnLayout {
 
                         Rectangle {
                             anchors.centerIn: parent
-                            width: prevWsBadge.isFocused ? 26 : 10
-                            height: 10
-                            radius: 5
+                            width: prevWsBadge.isFocused ? 12 : 8
+                            height: width
+                            radius: width / 2
                             color: prevWsBadge.isFocused
                                 ? Palette.surfaceActiveIcon
                                 : (prevWsMouse.containsMouse ? Palette.surfaceHover : Palette.borderMuted)
                             border.color: prevWsBadge.isFocused ? Palette.borderStrong : Palette.borderMuted
                             border.width: 1
-                            Behavior on width { NumberAnimation { duration: Palette.motionStandard; easing.type: Easing.OutCubic } }
-                            Behavior on color { ColorAnimation { duration: Palette.motionFast } }
-                        }
-
-                        Text {
-                            anchors.centerIn: parent
-                            text: prevWsBadge.modelData.id
-                            visible: prevWsBadge.isFocused || prevWsMouse.containsMouse
-                            color: Palette.textPrimary
-                            font.family: "Google Sans"
-                            font.pixelSize: 9
-                            font.bold: true
+                            Behavior on width { NumberAnimation { duration: 480; easing.type: Easing.OutCubic } }
+                            Behavior on color { ColorAnimation { duration: 360 } }
+                            Behavior on border.color { ColorAnimation { duration: 360 } }
                         }
 
                         MouseArea {

@@ -377,9 +377,9 @@ ShellRoot {
                         top: parent.top
                         topMargin: 7
                         left: parent.left
-                        leftMargin: pill.earRadius + 8
+                        leftMargin: pill.earRadius + 6
                         right: parent.right
-                        rightMargin: pill.earRadius + 8
+                        rightMargin: pill.earRadius + 6
                     }
                     height: 30
 
@@ -409,56 +409,36 @@ ShellRoot {
                         id: compactWsRow
                         anchors.left: parent.left
                         anchors.verticalCenter: parent.verticalCenter
-                        spacing: 5
+                        spacing: 4
 
                         Repeater {
                             model: panelWindow.sortedWorkspaces
 
-                            Rectangle {
+                            Item {
                                 id: wsBadge
                                 required property var modelData
                                 property bool isFocused: Hyprland.focusedWorkspace
                                     && Hyprland.focusedWorkspace.id === modelData.id
 
-                                width: isFocused ? 26 : 10
-                                height: 10
-                                radius: 5
+                                width: 24
+                                height: 24
 
-                                Behavior on width {
-                                    NumberAnimation {
-                                        duration: 480
-                                        easing.type: Easing.OutCubic
-                                    }
-                                }
-
-                                Behavior on radius {
-                                    NumberAnimation {
-                                        duration: Palette.motionStandard
-                                        easing.type: Easing.OutCubic
-                                    }
-                                }
-
-                                color: isFocused
-                                    ? Palette.surfaceActiveIcon
-                                    : (wsMouse.containsMouse ? Palette.surfaceHover : Palette.borderMuted)
-                                border.color: isFocused ? Palette.borderStrong : Palette.borderMuted
-                                border.width: 1
-
-                                Behavior on color {
-                                    ColorAnimation { duration: 360 }
-                                }
-                                Behavior on border.color {
-                                    ColorAnimation { duration: 360 }
-                                }
-
-                                Text {
+                                Rectangle {
                                     anchors.centerIn: parent
-                                    text: wsBadge.modelData.id
-                                    visible: wsBadge.isFocused || wsMouse.containsMouse
-                                    color: Palette.textPrimary
-                                    font.family: "Google Sans"
-                                    font.pixelSize: 9
-                                    font.bold: true
+                                    width: wsBadge.isFocused ? 12 : 8
+                                    height: width
+                                    radius: width / 2
+                                    color: wsBadge.isFocused
+                                        ? Palette.surfaceActiveIcon
+                                        : (wsMouse.containsMouse ? Palette.surfaceHover : Palette.borderMuted)
+                                    border.color: wsBadge.isFocused ? Palette.borderStrong : Palette.borderMuted
+                                    border.width: 1
+
+                                    Behavior on width {
+                                        NumberAnimation { duration: 480; easing.type: Easing.OutCubic }
+                                    }
+                                    Behavior on color { ColorAnimation { duration: 360 } }
+                                    Behavior on border.color { ColorAnimation { duration: 360 } }
                                 }
 
                                 MouseArea {
