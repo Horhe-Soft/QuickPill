@@ -273,7 +273,7 @@ ColumnLayout {
         spacing: 10
 
         RowLayout {
-            Layout.fillWidth: true
+            Layout.fillWidth: false
             spacing: 8
 
             Text {
@@ -294,6 +294,7 @@ ColumnLayout {
                 font.pixelSize: 12
                 maximumLineCount: 1
                 elide: Text.ElideRight
+                visible: mediaControlsRow.isPlaying
             }
 
             Timer {
@@ -309,8 +310,13 @@ ColumnLayout {
             }
         }
 
+        Item {
+            Layout.fillWidth: true
+        }
+
         Rectangle {
             id: volumeBtn
+            Layout.alignment: Qt.AlignRight | Qt.AlignVCenter
             Layout.preferredWidth: volRow.implicitWidth + 20
             Layout.preferredHeight: 32
             radius: root.isMuted ? 10 : height / 2
@@ -339,7 +345,7 @@ ColumnLayout {
                     anchors.verticalCenter: parent.verticalCenter
                     text: root.isMuted
                         ? "󰖁"
-                        : (root.volumePercent > 50 ? "󰕾" : (root.volumePercent > 0 ? "󰖀" : "󰕿"))
+                        : (root.volumePercent > 66 ? "󰕾" : (root.volumePercent > 33 ? "󰖀" : (root.volumePercent > 0 ? "󰕿" : "󰖁")))
                     color: root.isMuted ? Palette.textMuted : Palette.textPrimary
                     font.family: "feather"
                     font.pixelSize: 14
