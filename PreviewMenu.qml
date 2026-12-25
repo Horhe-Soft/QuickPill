@@ -11,6 +11,7 @@ ColumnLayout {
 
     required property var workspaces
     required property string activeClass
+    required property var parentWindow
     property var mediaPlayer
 
     PwObjectTracker {

@@ -5,4 +5,5 @@ ExpandedMenu 1.0 ExpandedMenu.qml
 InfoPanel 1.0 InfoPanel.qml
 NotificationPill 1.0 NotificationPill.qml
 PreviewMenu 1.0 PreviewMenu.qml
+PillPulse 1.0 PillPulse.qml
 singleton UserSettings 1.0 UserSettings.qml

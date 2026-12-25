@@ -97,6 +97,10 @@ ShellRoot {
                 chatPanel.hide()
             }
 
+            function pulsePill() {
+                pillPulse.pulse()
+            }
+
             mask: Region {
                 item: pill
             }
@@ -173,6 +177,7 @@ ShellRoot {
 
                     notif.tracked = true
                     panelWindow.activeNotif = notif
+                    panelWindow.pulsePill()
                     notificationLifetime.restart()
                 }
             }
@@ -240,9 +245,11 @@ ShellRoot {
                 property bool showingNotification: panelWindow.activeNotif !== null
                 property real bottomRadius: panelWindow.viewState >= 2 ? 22 : (panelWindow.viewState === 1 ? 20 : 18)
                 property color fillColor: panelWindow.viewState > 0 || showingNotification ? Palette.panelExpanded : Palette.panelCollapsed
-                property color strokeColor: (panelWindow.viewState >= 2 || showingNotification)
-                    ? Palette.borderPreview
-                    : (panelWindow.viewState === 1 ? Palette.surfaceActive : Palette.border)
+                property color strokeColor: pillPulse.highlighted
+                    ? Palette.borderStrong
+                    : ((panelWindow.viewState >= 2 || showingNotification)
+                        ? Palette.borderPreview
+                        : (panelWindow.viewState === 1 ? Palette.surfaceActive : Palette.border))
 
                 readonly property real compactWorkspaceWidth: {
                     let count = panelWindow.sortedWorkspaces.length
@@ -501,6 +508,7 @@ ShellRoot {
 
                 PreviewMenu {
                     id: previewMenu
+                    parentWindow: panelWindow
                     anchors {
                         top: parent.top
                         topMargin: 12
@@ -527,6 +535,7 @@ ShellRoot {
 
                 NotificationPill {
                     id: notificationCard
+                    parentWindow: panelWindow
                     anchors {
                         top: parent.top
                         bottom: parent.bottom
@@ -535,6 +544,7 @@ ShellRoot {
                         right: parent.right
                         rightMargin: pill.earRadius
                     }
+
                     notification: panelWindow.activeNotif
                     opacity: pill.showingNotification ? 1.0 : 0.0
                     visible: opacity > 0
@@ -544,6 +554,7 @@ ShellRoot {
                             easing.type: Easing.OutCubic
                         }
                     }
+
                     onClicked: {
                         let notification = panelWindow.activeNotif
                         if (!notification) return
@@ -613,6 +624,10 @@ ShellRoot {
                         }
                     }
                 }
+            }
+
+            PillPulse {
+                id: pillPulse
             }
         }
     }

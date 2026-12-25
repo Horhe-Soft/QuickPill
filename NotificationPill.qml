@@ -5,6 +5,7 @@ import "Palette.js" as Palette
 Item {
     id: root
     property var notification: null
+    required property var parentWindow
     signal clicked()
 
     readonly property string rawImage: root.notification

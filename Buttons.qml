@@ -73,6 +73,7 @@ QtObject {
                 if (root.parentWindow) {
                     root.parentWindow.reserveSpace = !root.parentWindow.reserveSpace
                 }
+                root.parentWindow.pulsePill()
             }
         },
         {
